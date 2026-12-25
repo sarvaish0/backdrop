@@ -22,6 +22,19 @@ The first start may download Electron. Closing the library window leaves the wal
 
 Removing a wallpaper from the library never deletes your file.
 
+The library starts with eight sample wallpapers:
+
+| Sample | What the pointer does |
+| --- | --- |
+| Dusk ridges | Nothing, it moves on its own |
+| Still pond | Ripples the water |
+| Rain on glass | Wipes the fog off the window |
+| Night desk | Wakes the cat when you come close |
+| Summer clouds | Nothing, it moves on its own |
+| Night drive | Leans the view |
+| Event horizon | Tilts the view of the black hole |
+| Marbled ink | Stirs the ink |
+
 ## Safety
 
 - Backdrop never runs programs, and refuses `.exe` files and shortcuts.
@@ -38,6 +51,12 @@ Removing a wallpaper from the library never deletes your file.
 - Attaching to the desktop uses undocumented Windows behaviour, so a Windows update could break it.
 
 ## Develop
+
+After changing a sample wallpaper, redraw its library picture and check it for script errors (add folder names to limit it):
+
+```powershell
+npx electron test/manual/render-previews.js $env:TEMP\backdrop-previews
+```
 
 ```powershell
 npm test

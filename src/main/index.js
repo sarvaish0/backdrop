@@ -12,8 +12,13 @@ const { cleanPlaylist } = require('../core/playlist');
 
 const UI_FILE = path.join(__dirname, '..', 'ui', 'index.html');
 const UI_URL = pathToFileURL(UI_FILE).href;
+const SAMPLE_DIR = path.join(__dirname, '..', '..', 'wallpapers');
 // In the order they were introduced: `samples` in the saved data counts how many have been offered.
-const SAMPLES = [['dusk-ridges', 'Dusk ridges'], ['still-pond', 'Still pond']];
+const SAMPLES = [
+  ['dusk-ridges', 'Dusk ridges'], ['still-pond', 'Still pond'],
+  ['rain-window', 'Rain on glass'], ['night-desk', 'Night desk'], ['summer-sky', 'Summer clouds'],
+  ['night-drive', 'Night drive'], ['event-horizon', 'Event horizon'], ['marbled-ink', 'Marbled ink'],
+];
 
 if (process.env.BACKDROP_DATA_DIR) app.setPath('userData', path.resolve(process.env.BACKDROP_DATA_DIR));
 
@@ -48,7 +53,7 @@ const findPlaylist = (id) => store.data.playlists.find((item) => item.id === id)
 function addSamples(firstRun) {
   const had = firstRun ? 0 : Math.max(1, store.data.samples);
   for (const [folder, name] of SAMPLES.slice(had)) {
-    const { id } = addSource(path.join(__dirname, '..', '..', 'wallpapers', folder, 'index.html'));
+    const { id } = addSource(path.join(SAMPLE_DIR, folder, 'index.html'));
     if (id) find(id).name = name;
   }
   if (store.data.samples === SAMPLES.length) return;
@@ -152,6 +157,15 @@ function dropPlaylist(playlistId) {
   playlists.splice(playlists.findIndex((item) => item.id === playlistId), 1);
 }
 
+/** A screenshot of the wallpaper once it has run; before that, the picture a sample ships with. */
+function thumbnailUrl(item) {
+  const files = [wallpapers.thumbnailPath(item.id)];
+  const folder = path.dirname(item.source);
+  if (item.type === 'web' && path.dirname(folder) === SAMPLE_DIR) files.push(path.join(folder, 'preview.jpg'));
+  const file = files.find((candidate) => fs.existsSync(candidate));
+  return file ? pathToFileURL(file).href : null;
+}
+
 function getState() {
   return {
     monitors: wallpapers.status(),
@@ -159,11 +173,10 @@ function getState() {
     paused: wallpapers.conditions.userPaused,
     playlists: store.data.playlists,
     wallpapers: store.data.wallpapers.map((item) => {
-      const thumb = wallpapers.thumbnailPath(item.id);
       return {
         ...item,
         missing: item.type !== 'url' && !fs.existsSync(item.source),
-        thumbUrl: fs.existsSync(thumb) ? pathToFileURL(thumb).href : null,
+        thumbUrl: thumbnailUrl(item),
         previewUrl: item.type === 'video' ? pathToFileURL(item.source).href : null,
       };
     }),
