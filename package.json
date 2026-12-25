@@ -18,6 +18,7 @@
     "koffi": "^3.5.1"
   },
   "author": "sarvaish0",
+  "license": "MIT",
   "build": {
     "appId": "io.github.sarvaish0.backdrop",
     "productName": "Backdrop",

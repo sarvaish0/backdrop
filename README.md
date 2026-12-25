@@ -81,3 +81,11 @@ $env:BACKDROP_DATA_DIR = "$env:TEMP\backdrop-check"; New-Item -ItemType Director
 ```
 
 The design and the reasons behind it are in [docs/design.md](docs/design.md).
+
+## Contribute
+
+See [CONTRIBUTING.md](CONTRIBUTING.md). Report security problems as described in [SECURITY.md](SECURITY.md).
+
+## License
+
+[MIT](LICENSE)
