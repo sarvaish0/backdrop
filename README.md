@@ -2,7 +2,13 @@
 
 Live video and web wallpapers for Windows 10 and 11, drawn behind your desktop icons. "Backdrop" is a working name.
 
-## Run it
+## Install it
+
+Download `Backdrop-Setup-<version>.exe` from the [latest release](https://github.com/sarvaish0/backdrop/releases/latest) and run it. It installs for your own Windows account only.
+
+The installer is not code signed, so Windows SmartScreen may say it protected your PC. Choose **More info**, then **Run anyway**.
+
+## Run it from source
 
 You need [Node.js](https://nodejs.org) 22 or newer.
 
@@ -60,6 +66,12 @@ npx electron test/manual/render-previews.js $env:TEMP\backdrop-previews
 
 ```powershell
 npm test
+```
+
+To build the installer into `dist/`:
+
+```powershell
+npm run dist
 ```
 
 The desktop checks run the real app with a throwaway data folder. This one covers the basics; `playlist-mouse-check.js` covers playlists, fading and the mouse, and needs its own empty folder. Run one at a time:

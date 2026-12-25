@@ -7,12 +7,36 @@
   "main": "src/main/index.js",
   "scripts": {
     "start": "electron .",
-    "test": "node --test test/*.test.js"
+    "test": "node --test test/*.test.js",
+    "dist": "electron-builder --win --publish never"
   },
   "devDependencies": {
-    "electron": "^45.8.2"
+    "electron": "^45.8.2",
+    "electron-builder": "^26.18.0"
   },
   "dependencies": {
     "koffi": "^3.5.1"
+  },
+  "author": "sarvaish0",
+  "build": {
+    "appId": "io.github.sarvaish0.backdrop",
+    "productName": "Backdrop",
+    "asar": false,
+    "npmRebuild": false,
+    "files": [
+      "src/**",
+      "wallpapers/**",
+      "package.json"
+    ],
+    "win": {
+      "target": "nsis",
+      "icon": "build/icon.ico"
+    },
+    "nsis": {
+      "artifactName": "Backdrop-Setup-${version}.${ext}",
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true
+    }
   }
 }
