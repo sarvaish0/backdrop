@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width">
@@ -9,6 +9,7 @@
 </head>
 <body>
 <section class="stage" aria-label="Monitors">
+  <img class="spill" id="spill" alt="" hidden>
   <div class="rig" id="rig"></div>
   <div class="controls" id="controls"></div>
 </section>
@@ -63,6 +64,10 @@
 <dialog id="settings-dialog" aria-labelledby="settings-title">
   <form method="dialog">
     <h2 id="settings-title">Settings</h2>
+    <fieldset>
+      <legend>Appearance</legend>
+      <label class="check"><input type="checkbox" data-setting="lightTheme"> Use the light theme</label>
+    </fieldset>
     <fieldset>
       <legend>Pause a wallpaper when</legend>
       <label class="check"><input type="checkbox" data-setting="pauseOnFullscreen"> An app is fullscreen on its monitor</label>

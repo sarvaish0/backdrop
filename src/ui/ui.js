@@ -85,6 +85,15 @@ function renderRig() {
   }));
 }
 
+/** Lights the stage with the wallpaper on the selected monitor. */
+function renderSpill() {
+  const shown = wallpaper(monitor().wallpaperId);
+  const source = (shown && shown.thumbUrl) || '';
+  const spill = $('spill');
+  spill.hidden = !source;
+  if (source && spill.getAttribute('src') !== source) spill.src = source;
+}
+
 function slider(label, props, format, onValue) {
   const id = `control-${label.toLowerCase()}`;
   const output = el('output', { htmlFor: id }, format(props.value));
@@ -244,6 +253,8 @@ async function savePlaylist() {
 function render() {
   if (!state || !state.monitors.length) return;
   if (!monitor()) selected = (state.monitors.find((m) => m.primary) || state.monitors[0]).id;
+  document.documentElement.dataset.theme = state.settings.lightTheme ? 'light' : 'dark';
+  renderSpill();
   renderRig();
   renderControls();
   renderLibrary();

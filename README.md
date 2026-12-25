@@ -18,7 +18,7 @@ The first start may download Electron. Closing the library window leaves the wal
 1. Choose **Add files**, or drag files onto the window. Videos (mp4, webm, m4v, mov) and HTML files work.
 2. Select a monitor at the top, then click a wallpaper to show it there.
 3. To rotate several wallpapers, choose **New playlist**, select them in order, and click the playlist to show it.
-4. Volume, speed and fit are next to the monitor. Pause rules and startup are in **Settings**.
+4. Volume, speed and fit are next to the monitor. Pause rules, startup and the light theme are in **Settings**; the library is dark unless you turn that on.
 
 Removing a wallpaper from the library never deletes your file.
 

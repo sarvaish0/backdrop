@@ -1,5 +1,5 @@
 'use strict';
-const { app, BrowserWindow, Menu, Tray, dialog, ipcMain, nativeImage, powerMonitor, screen, session } = require('electron');
+const { app, BrowserWindow, Menu, Tray, dialog, ipcMain, nativeImage, nativeTheme, powerMonitor, screen, session } = require('electron');
 const crypto = require('node:crypto');
 const fs = require('node:fs');
 const path = require('node:path');
@@ -138,6 +138,7 @@ const api = {
     const before = store.data.settings.startWithWindows;
     store.data.settings = cleanSettings({ ...store.data.settings, ...settings });
     if (store.data.settings.startWithWindows !== before) applyStartup();
+    applyTheme();
     changed();
   },
 
@@ -205,6 +206,17 @@ function applyStartup() {
 
 // ---------- Library window ----------
 
+/** The page's own ground colour, so the window does not flash before it draws. */
+function windowGround() {
+  return store.data.settings.lightTheme ? '#e4e9f1' : '#0e1230';
+}
+
+/** Also colours the title bar, menus and file dialogs. */
+function applyTheme() {
+  nativeTheme.themeSource = store.data.settings.lightTheme ? 'light' : 'dark';
+  if (uiWindow && !uiWindow.isDestroyed()) uiWindow.setBackgroundColor(windowGround());
+}
+
 function showLibrary() {
   if (uiWindow && !uiWindow.isDestroyed()) {
     if (uiWindow.isMinimized()) uiWindow.restore();
@@ -214,7 +226,7 @@ function showLibrary() {
   }
   uiWindow = new BrowserWindow({
     width: 1120, height: 780, minWidth: 720, minHeight: 560, show: false,
-    backgroundColor: '#e4e9f1', title: 'Backdrop', icon: drawIcon(64), autoHideMenuBar: true,
+    backgroundColor: windowGround(), title: 'Backdrop', icon: drawIcon(64), autoHideMenuBar: true,
     webPreferences: {
       preload: path.join(__dirname, '..', 'ui', 'preload.js'),
       sandbox: true, contextIsolation: true, nodeIntegration: false,
@@ -291,6 +303,7 @@ if (!app.requestSingleInstanceLock()) {
       },
     });
     addSamples(firstRun);
+    applyTheme();
 
     tray = new Tray(drawIcon(32));
     tray.on('click', showLibrary);

@@ -14,6 +14,7 @@ const DEFAULT_SETTINGS = {
   pauseOnBattery: true,
   mouseInput: true,
   startWithWindows: false,
+  lightTheme: false,
 };
 
 /** Works out what a path or address is. Returns {type, source, name}, or null if it is not supported. */
