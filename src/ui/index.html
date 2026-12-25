@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src file:; media-src file:">
+<title>Backdrop</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<section class="stage" aria-label="Monitors">
+  <div class="rig" id="rig"></div>
+  <div class="controls" id="controls"></div>
+</section>
+
+<main>
+  <header class="library-head">
+    <h1>Library</h1>
+    <div class="actions">
+      <button type="button" id="settings-open" class="quiet">Settings</button>
+      <button type="button" id="playlist-open" class="quiet">New playlist</button>
+      <button type="button" id="address-open" class="quiet">Add web address</button>
+      <button type="button" id="add-files">Add files</button>
+    </div>
+  </header>
+  <p class="notice" id="notice" role="status" hidden></p>
+  <ul class="library" id="library"></ul>
+  <p class="empty" id="empty" hidden>Drop a video or an HTML file here, or choose Add files.</p>
+</main>
+
+<dialog id="address-dialog" aria-labelledby="address-title">
+  <form method="dialog" id="address-form">
+    <h2 id="address-title">Add web address</h2>
+    <label for="address">Address</label>
+    <input id="address" type="url" placeholder="https://" required>
+    <p class="hint">The page runs behind your icons with no access to your files, camera or microphone.</p>
+    <div class="actions">
+      <button type="button" class="quiet" data-close>Cancel</button>
+      <button type="submit">Add</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="playlist-dialog" class="wide" aria-labelledby="playlist-title">
+  <form method="dialog" id="playlist-form">
+    <h2 id="playlist-title">New playlist</h2>
+    <div class="fields">
+      <div><label for="playlist-name">Name</label><input id="playlist-name" type="text" maxlength="120" placeholder="Playlist"></div>
+      <div><label for="playlist-minutes">Change wallpaper every</label><select id="playlist-minutes"></select></div>
+      <div><label for="playlist-order">Order</label><select id="playlist-order">
+        <option value="listed">As numbered</option><option value="shuffle">Shuffled</option>
+      </select></div>
+    </div>
+    <p class="hint" id="playlist-hint">Select wallpapers in the order they should play.</p>
+    <div class="choices" id="playlist-choices" role="group" aria-labelledby="playlist-hint"></div>
+    <div class="actions">
+      <button type="button" class="quiet" data-close>Cancel</button>
+      <button type="submit" id="playlist-save">Save playlist</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="settings-dialog" aria-labelledby="settings-title">
+  <form method="dialog">
+    <h2 id="settings-title">Settings</h2>
+    <fieldset>
+      <legend>Pause a wallpaper when</legend>
+      <label class="check"><input type="checkbox" data-setting="pauseOnFullscreen"> An app is fullscreen on its monitor</label>
+      <label class="check"><input type="checkbox" data-setting="pauseOnMaximized"> An app is maximized on its monitor</label>
+      <label class="check"><input type="checkbox" data-setting="pauseOnBattery"> This PC is on battery</label>
+    </fieldset>
+    <fieldset>
+      <legend>Mouse</legend>
+      <label class="check"><input type="checkbox" data-setting="mouseInput"> Web wallpapers react to the mouse</label>
+    </fieldset>
+    <fieldset>
+      <legend>Startup</legend>
+      <label class="check"><input type="checkbox" data-setting="startWithWindows"> Start Backdrop with Windows</label>
+    </fieldset>
+    <div class="actions"><button type="submit">Done</button></div>
+  </form>
+</dialog>
+
+<div class="drop" id="drop" hidden>Drop to add to the library</div>
+<script src="ui.js"></script>
+</body>
+</html>

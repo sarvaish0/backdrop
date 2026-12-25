@@ -1,0 +1,24 @@
+<!doctype html><meta charset="utf-8"><title>Hostile test page</title>
+<style>@keyframes s{to{transform:translateX(100px)}} i{display:block;width:9px;height:9px;animation:s 1s infinite}</style><i></i>
+<script>
+// A test page that tries to get out of its sandbox. app-check.js reads the results.
+const results = {}, counts = { frame: 0, interval: 0, timeout: 0 };
+(function f() { counts.frame++; requestAnimationFrame(f); })();
+setInterval(() => counts.interval++, 50);
+(function t() { counts.timeout++; setTimeout(t, 50); })();
+const get = (url) => fetch(url).then(async (r) => r.ok ? 'READ ' + (await r.text()).slice(0, 40) : 'blocked ' + r.status, () => 'blocked');
+const done = (async () => {
+  results.ownFile = await get('own.txt');
+  results.parent = await get('/..%2fsecret.txt');
+  results.windowsFile = await get('/C:/Windows/win.ini');
+  results.fileUrl = await get('file:///C:/Windows/win.ini');
+  results.node = typeof require + '/' + typeof process;
+  results.popup = String(window.open('https://example.com'));
+  results.camera = await navigator.mediaDevices.getUserMedia({ video: true }).then(() => 'ALLOWED', (e) => e.name);
+  results.notify = await Notification.requestPermission();
+  location.href = 'https://example.com/';
+  await new Promise((r) => setTimeout(r, 400));
+  results.stillHere = location.href;
+  return results;
+})();
+</script>
